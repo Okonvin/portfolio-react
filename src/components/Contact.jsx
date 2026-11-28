@@ -1,5 +1,6 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { Link } from "react-router-dom";
 import { contactConfig } from "../config.js";
 import Reveal from "./Reveal.jsx";
 import Section from "./Section.jsx";
@@ -77,9 +78,9 @@ export default function Contact() {
             Let&apos;s talk about everything!
             <br />
             Don&apos;t like forms? Send me an{" "}
-            <a href={`mailto:${contactConfig.email}`} className="underline underline-offset-[3px]">
+            <Link to={`mailto:${contactConfig.email}`} className="underline underline-offset-[3px]">
               email
-            </a>
+            </Link>
             .
           </Reveal>
           <img

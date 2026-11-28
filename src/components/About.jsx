@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { about, profile, skills, stats } from "../data.js";
 import { useInView } from "../hooks/useInView.js";
 import Reveal, { stagger } from "./Reveal.jsx";
@@ -30,9 +31,10 @@ export default function About() {
               <p className="max-w-[52ch] text-[length:clamp(0.95rem,0.85rem_+_0.45vw,1.2rem)] leading-[1.65] font-light">
                 {about.text}
               </p>
-              <a className={btnClass} href={about.cv} download>
+              {/* reloadDocument makes it a normal file download instead of a page change */}
+              <Link className={btnClass} to={about.cv} reloadDocument download>
                 Download CV
-              </a>
+              </Link>
             </div>
 
             <ul className="flex flex-col justify-center gap-[1.1rem]">

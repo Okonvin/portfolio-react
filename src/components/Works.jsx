@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { works } from "../data.js";
 import Reveal, { stagger } from "./Reveal.jsx";
 import Section from "./Section.jsx";
@@ -11,8 +12,8 @@ export default function Works() {
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-[clamp(1.25rem,3vw,2.25rem)]">
         {works.map((work, index) => (
           <Reveal as="li" key={work.name} delay={stagger(index)}>
-            <a
-              href={work.url}
+            <Link
+              to={work.url}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative block aspect-[16/10] overflow-hidden rounded-[14px] bg-surface shadow-[0_8px_20px_rgba(53,51,83,0.16)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
@@ -29,7 +30,7 @@ export default function Works() {
               </span>
 
               <span className="sr-only">(opens in a new tab)</span>
-            </a>
+            </Link>
           </Reveal>
         ))}
       </ul>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { posts } from "../data.js";
 import Reveal, { stagger } from "./Reveal.jsx";
 import Section from "./Section.jsx";
@@ -14,8 +15,8 @@ export default function Posts() {
         {posts.map((post, index) => (
           <Reveal as="li" key={index} delay={stagger(index)}>
             <article className="h-full overflow-hidden rounded-[22px] shadow-[0_10px_26px_rgba(53,51,83,0.14)]">
-              <a
-                href={post.href}
+              <Link
+                to={post.href}
                 className="flex h-full flex-col bg-surface-2 text-ink-strong transition-colors hover:bg-post-hover focus-visible:-outline-offset-3 focus-visible:outline-3 focus-visible:outline-focus"
               >
                 <div className="aspect-[4/3] bg-surface-3">
@@ -30,7 +31,7 @@ export default function Posts() {
                     <span className="uppercase">{post.author}</span>
                   </p>
                 </div>
-              </a>
+              </Link>
             </article>
           </Reveal>
         ))}

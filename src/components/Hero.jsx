@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { profile, socials } from "../data.js";
 
 // Each piece fades up in turn when the page loads.
@@ -33,22 +34,28 @@ export default function Hero() {
         </p>
 
         <ul style={enterDelay(3)} className={`mt-[0.4rem] flex flex-wrap justify-center gap-[0.35rem] ${enterClass}`}>
-          {socials.map((social) => (
-            <li key={social.label}>
-              <a
-                href={social.href}
-                aria-label={social.label}
-                className="grid size-9 place-items-center rounded-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
-              >
-                <img src={social.icon} alt="" className="size-[clamp(1.1rem,1vw_+_0.6rem,1.4rem)] object-contain" />
-              </a>
-            </li>
-          ))}
+          {socials.map((social) => {
+            // Real links (https://...) open in a new tab; "#" placeholders stay on the page.
+            const external = social.href.startsWith("http");
+            return (
+              <li key={social.label}>
+                <Link
+                  to={social.href}
+                  aria-label={social.label}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  className="grid size-9 place-items-center rounded-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
+                >
+                  <img src={social.icon} alt="" className="size-[clamp(1.1rem,1vw_+_0.6rem,1.4rem)] object-contain" />
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
 
-      <a
-        href="#about"
+      <Link
+        to="#about"
         className="absolute bottom-5 left-1/2 flex -translate-x-1/2 flex-col items-center gap-[0.3rem] text-[0.85rem] whitespace-nowrap short:hidden motion-safe:animate-fade-in"
       >
         <span
@@ -56,7 +63,7 @@ export default function Hero() {
           className="relative h-6 w-4 rounded-[10px] border-[1.5px] border-white after:absolute after:top-[5px] after:left-1/2 after:ml-[-1.5px] after:size-[3px] after:rounded-full after:bg-white after:content-[''] motion-safe:after:animate-wheel"
         />
         <span>Scroll Down</span>
-      </a>
+      </Link>
     </section>
   );
 }
