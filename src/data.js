@@ -26,7 +26,7 @@ export const socials = [
   // { label: "Instagram", icon: "/assets/Instagram-Icon.svg", href: "#" },
   // { label: "Facebook", icon: "/assets/Facebook-Icon.svg", href: "#" },
   // { label: "YouTube", icon: "/assets/YouTube-Icon.svg", href: "#" },
-  { label: "LinkedIn", icon: "/assets/linkedin.svg.png", href: "www.linkedin.com/in/okonvictor" },
+  { label: "LinkedIn", icon: "/assets/linkedin.svg.png", href: "https://www.linkedin.com/in/okonvictor" },
 ];
 
 export const about = {

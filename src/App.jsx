@@ -11,6 +11,7 @@ import Works from "./components/Works.jsx";
 // import Posts from "./components/Posts.jsx";
 import { navItems } from "./data.js";
 import { useScrollSpy } from "./hooks/useScrollSpy.js";
+import ScrollToHash from "./components/ScrollToHash.jsx"
 
 // Sections the nav highlights as you scroll (in nav order).
 const sectionIds = navItems.map((item) => item.id);
@@ -21,6 +22,7 @@ export default function App() {
   return (
     // On phones the nav is a fixed bottom bar, so leave room for it under the content.
     <div className="max-sm:pb-[calc(3.5rem_+_env(safe-area-inset-bottom,0px))]">
+      <ScrollToHash />
       <ThemeToggle />
 
       <div className="flex items-stretch gap-(--gap) p-(--gap) max-sm:flex-col max-sm:p-2">
